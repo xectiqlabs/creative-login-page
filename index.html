@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Login Page</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ <div class="bg">
+	<div class="blob b1"></div>
+	<div class="blob b2"></div>
+	<div class="blob b3"></div>
+	<div class="particles" id="particles"></div>
+	<canvas id="fx"></canvas>
+</div>
+
+<main class="wrap">
+	<section class="card" role="region" aria-labelledby="loginTitle">
+		<header class="head">
+			<div class="logo" aria-hidden="true">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M12 2l9 4.5v10L12 21 3 16.5v-10L12 2zm0 2.2L5 7v7.3l7 3.7 7-3.7V7l-7-2.8z" />
+				</svg>
+			</div>
+			<div>
+				<h1 id="loginTitle">Welcome back</h1>
+				<p class="muted">Log in to continue your journey.</p>
+			</div>
+		</header>
+
+		<form id="form" autocomplete="on" novalidate>
+			<div class="field">
+				<label for="email">Email</label>
+				<div class="control">
+					<input id="email" name="email" type="email" placeholder="you@example.com" required />
+				</div>
+			</div>
+
+			<div class="field">
+				<label for="password">Password</label>
+				<div class="control">
+					<input id="password" name="password" type="password" placeholder="••••••••" minlength="6" required />
+					<button class="eye" type="button" aria-label="Toggle password visibility" id="togglePw">
+						<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+							<path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 12a5 5 0 110-10 5 5 0 010 10z" />
+						</svg>
+					</button>
+				</div>
+			</div>
+
+			<div class="row">
+				<label style="display:flex;align-items:center;gap:8px">
+					<input type="checkbox" id="remember" style="accent-color: var(--accent)" /> Remember me
+				</label>
+				<a href="#" onclick="toast('Use your email to reset password.');return false;">Forgot?</a>
+			</div>
+
+			<button class="btn" id="submitBtn" type="submit">
+				<span class="btn-text">Sign in</span>
+				<span class="loader" hidden><span class="ring" aria-hidden="true"></span></span>
+			</button>
+		</form>
+
+		<div class="alt">
+			<div class="muted" style="text-align:center">or continue with</div>
+			<div class="providers">
+				<button class="pbtn" onclick="toast('Google auth not wired in this demo.')">Google</button>
+				<button class="pbtn" onclick="toast('GitHub auth not wired in this demo.')">GitHub</button>
+			</div>
+		</div>
+	</section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  
+  <script src="script.js" defer></script>
+</body>
+</html>
